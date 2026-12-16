@@ -26,7 +26,7 @@ class LocationHelper(private val context: Context) {
 
     @SuppressLint("MissingPermission")
     suspend fun getCurrentLocation(): DetectedLocation? = withContext(Dispatchers.IO) {
-        val loc = suspendCancellableCoroutine { cont ->
+        val loc = suspendCancellableCoroutine<android.location.Location?> { cont ->
             val cts = CancellationTokenSource()
             fusedClient.getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, cts.token)
                 .addOnSuccessListener { location -> cont.resume(location) }
