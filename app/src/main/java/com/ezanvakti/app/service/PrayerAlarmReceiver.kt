@@ -1,14 +1,18 @@
 package com.ezanvakti.app.service
 
+import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.media.AudioAttributes
 import android.media.RingtoneManager
+import android.os.Build
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import com.ezanvakti.app.MainActivity
 import com.ezanvakti.app.R
 import com.ezanvakti.app.data.local.AdhanSoundType
@@ -16,6 +20,12 @@ import com.ezanvakti.app.data.local.AdhanSoundType
 class PrayerAlarmReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
+
         val prayerName = intent.getStringExtra(PrayerAlarmScheduler.EXTRA_PRAYER_NAME) ?: "Namaz Vakti"
         val soundRaw = intent.getStringExtra(PrayerAlarmScheduler.EXTRA_SOUND_TYPE) ?: AdhanSoundType.NOTIFICATION.name
         val isPre = intent.getBooleanExtra(PrayerAlarmScheduler.EXTRA_IS_PRE_REMINDER, false)

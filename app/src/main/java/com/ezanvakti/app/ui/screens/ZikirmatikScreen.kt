@@ -68,6 +68,13 @@ fun ZikirmatikScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    val toneGenerator = remember {
+        runCatching { ToneGenerator(AudioManager.STREAM_NOTIFICATION, 45) }.getOrNull()
+    }
+    DisposableEffect(Unit) {
+        onDispose { runCatching { toneGenerator?.release() } }
+    }
+
     val todayStr = remember { LocalDate.now().toString() }
     val weekStartStr = remember { LocalDate.now().minusDays(7).toString() }
     val dailyTotal = remember(records, count) {
@@ -93,8 +100,7 @@ fun ZikirmatikScreen(
         }
         if (soundEnabled) {
             runCatching {
-                val tg = ToneGenerator(AudioManager.STREAM_NOTIFICATION, 45)
-                tg.startTone(ToneGenerator.TONE_PROP_BEEP, 40)
+                toneGenerator?.startTone(ToneGenerator.TONE_PROP_BEEP, 40)
             }
         }
     }

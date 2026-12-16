@@ -293,6 +293,31 @@ object StaticIslamicData {
             QuranVerseCacheEntity(112, 3, "tr.diyanet", "لَمْ يَلِدْ وَلَمْ يُولَدْ", "O doğurmamış ve doğmamıştır.", 30, 604),
             QuranVerseCacheEntity(112, 4, "tr.diyanet", "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ", "Hiçbir şey O'na denk ve benzer değildir.", 30, 604)
         )
+        103 -> listOf(
+            QuranVerseCacheEntity(103, 1, "tr.diyanet", "وَالْعَصْرِ", "Asra yemin olsun ki,", 30, 601),
+            QuranVerseCacheEntity(103, 2, "tr.diyanet", "إِنَّ الْإِنسَانَ لَفِي خُسْرٍ", "İnsan gerçekten ziyan içindedir.", 30, 601),
+            QuranVerseCacheEntity(103, 3, "tr.diyanet", "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ", "Bundan ancak iman edip salih amel işleyenler, birbirlerine hakkı ve sabrı tavsiye edenler müstesnadır.", 30, 601)
+        )
+        108 -> listOf(
+            QuranVerseCacheEntity(108, 1, "tr.diyanet", "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ", "Şüphesiz biz sana Kevser'i verdik.", 30, 602),
+            QuranVerseCacheEntity(108, 2, "tr.diyanet", "فَصَلِّ لِرَبِّكَ وَانْحَرْ", "Öyleyse Rabbin için namaz kıl ve kurban kes.", 30, 602),
+            QuranVerseCacheEntity(108, 3, "tr.diyanet", "إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ", "Doğrusu sana buğzeden, soyu kesik olanın ta kendisidir.", 30, 602)
+        )
+        113 -> listOf(
+            QuranVerseCacheEntity(113, 1, "tr.diyanet", "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ", "De ki: Sabahın Rabbine sığınırım;", 30, 604),
+            QuranVerseCacheEntity(113, 2, "tr.diyanet", "مِن شَرِّ مَا خَلَقَ", "Yarattığı şeylerin şerrinden,", 30, 604),
+            QuranVerseCacheEntity(113, 3, "tr.diyanet", "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ", "Karanlığı çöktüğü zaman gecenin şerrinden,", 30, 604),
+            QuranVerseCacheEntity(113, 4, "tr.diyanet", "وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ", "Düğümlere üfleyenlerin şerrinden,", 30, 604),
+            QuranVerseCacheEntity(113, 5, "tr.diyanet", "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ", "Ve haset ettiği zaman hasetçinin şerrinden.", 30, 604)
+        )
+        114 -> listOf(
+            QuranVerseCacheEntity(114, 1, "tr.diyanet", "قُلْ أَعُوذُ بِرَبِّ النَّاسِ", "De ki: İnsanların Rabbine sığınırım;", 30, 604),
+            QuranVerseCacheEntity(114, 2, "tr.diyanet", "مَلِكِ النَّاسِ", "İnsanların hükümdarına,", 30, 604),
+            QuranVerseCacheEntity(114, 3, "tr.diyanet", "إِلَٰهِ النَّاسِ", "İnsanların ilahına;", 30, 604),
+            QuranVerseCacheEntity(114, 4, "tr.diyanet", "مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ", "Sinsi vesvesecinin şerrinden;", 30, 604),
+            QuranVerseCacheEntity(114, 5, "tr.diyanet", "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ", "O ki insanların göğüslerine vesvese verir;", 30, 604),
+            QuranVerseCacheEntity(114, 6, "tr.diyanet", "مِنَ الْجِنَّةِ وَالنَّاسِ", "Gerek cinlerden, gerek insanlardan.", 30, 604)
+        )
         else -> emptyList()
     }
 }

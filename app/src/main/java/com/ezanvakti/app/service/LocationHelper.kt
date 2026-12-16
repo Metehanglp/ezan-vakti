@@ -3,6 +3,7 @@ package com.ezanvakti.app.service
 import android.annotation.SuppressLint
 import android.content.Context
 import android.location.Geocoder
+import android.location.Location
 import android.os.Build
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
@@ -26,7 +27,7 @@ class LocationHelper(private val context: Context) {
 
     @SuppressLint("MissingPermission")
     suspend fun getCurrentLocation(): DetectedLocation? = withContext(Dispatchers.IO) {
-        val loc = suspendCancellableCoroutine<android.location.Location?> { cont ->
+        val loc: Location = suspendCancellableCoroutine<Location?> { cont ->
             val cts = CancellationTokenSource()
             fusedClient.getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, cts.token)
                 .addOnSuccessListener { location -> cont.resume(location) }
@@ -48,7 +49,6 @@ class LocationHelper(private val context: Context) {
         return try {
             val geocoder = Geocoder(context, Locale("tr", "TR"))
             val addresses = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                // Synchronous fallback inside IO thread
                 geocoder.getFromLocation(lat, lon, 1)
             } else {
                 geocoder.getFromLocation(lat, lon, 1)

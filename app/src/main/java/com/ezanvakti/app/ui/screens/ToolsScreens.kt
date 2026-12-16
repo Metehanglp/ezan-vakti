@@ -228,7 +228,26 @@ fun NearbyMosquesScreen(viewModel: MainViewModel, onBack: () -> Unit) {
             }
         }
 
-        Text("Konum: ${prefs.cityName}, ${prefs.districtName} (4 km yarıçap)", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                "Konum: ${prefs.cityName}, ${prefs.districtName} (4 km)",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f)
+            )
+            TextButton(onClick = {
+                val uri = Uri.parse("geo:${prefs.latitude},${prefs.longitude}?q=cami")
+                context.startActivity(Intent(Intent.ACTION_VIEW, uri))
+            }) {
+                Icon(Icons.Rounded.Map, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(4.dp))
+                Text("Haritada Aç")
+            }
+        }
 
         if (loading) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -329,12 +348,21 @@ fun AmelDefteriScreen(viewModel: MainViewModel, onBack: () -> Unit) {
     val todayIso = remember { LocalDate.now().toString() }
     val current = todayAmel ?: AmelRecordEntity(dateIso = todayIso)
 
+    val dailyPrayersDone = listOf(
+        current.sabahDone, current.ogleDone, current.ikindiDone, current.aksamDone, current.yatsiDone
+    ).count { it }
     val weeklyPrayersDone = remember(recentAmel) {
         recentAmel.take(7).sumOf { r ->
             listOf(r.sabahDone, r.ogleDone, r.ikindiDone, r.aksamDone, r.yatsiDone).count { it }
         }
     }
+    val monthlyPrayersDone = remember(recentAmel) {
+        recentAmel.sumOf { r ->
+            listOf(r.sabahDone, r.ogleDone, r.ikindiDone, r.aksamDone, r.yatsiDone).count { it }
+        }
+    }
     val monthlyPages = remember(recentAmel) { recentAmel.sumOf { it.quranPagesRead } }
+    val monthlyFasts = remember(recentAmel) { recentAmel.count { it.fastingDone } }
 
     Column(
         modifier = Modifier
@@ -350,14 +378,25 @@ fun AmelDefteriScreen(viewModel: MainViewModel, onBack: () -> Unit) {
         }
 
         Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-            Row(modifier = Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("Haftalık Vakit", style = MaterialTheme.typography.labelMedium)
-                    Text("$weeklyPrayersDone / 35", style = MaterialTheme.typography.titleLarge, color = OrangePrimary)
+            Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("Bugün", style = MaterialTheme.typography.labelMedium)
+                        Text("$dailyPrayersDone / 5", style = MaterialTheme.typography.titleLarge, color = OrangePrimary)
+                    }
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("Haftalık", style = MaterialTheme.typography.labelMedium)
+                        Text("$weeklyPrayersDone / 35", style = MaterialTheme.typography.titleLarge)
+                    }
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("Aylık", style = MaterialTheme.typography.labelMedium)
+                        Text("$monthlyPrayersDone / 150", style = MaterialTheme.typography.titleLarge)
+                    }
                 }
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("Aylık Kur'an", style = MaterialTheme.typography.labelMedium)
-                    Text("$monthlyPages Sayfa", style = MaterialTheme.typography.titleLarge)
+                HorizontalDivider()
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    Text("Aylık Kur'an: $monthlyPages Sayfa", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                    Text("Oruç: $monthlyFasts Gün", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                 }
             }
         }

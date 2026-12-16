@@ -10,6 +10,7 @@ import com.ezanvakti.app.data.repository.PrayerRepository
 import com.ezanvakti.app.data.repository.QuranRepository
 import com.ezanvakti.app.data.repository.WeatherAndPlacesRepository
 import com.ezanvakti.app.data.repository.WorshipRepository
+import com.ezanvakti.app.service.DailyPrayerWorker
 import com.ezanvakti.app.service.LocationHelper
 import com.ezanvakti.app.service.PrayerAlarmReceiver
 import com.ezanvakti.app.service.QuranAudioPlayer
@@ -35,5 +36,6 @@ class EzanVaktiApp : Application() {
         container = AppContainer(this)
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         PrayerAlarmReceiver.ensureChannels(this, nm)
+        DailyPrayerWorker.enqueue(this)
     }
 }

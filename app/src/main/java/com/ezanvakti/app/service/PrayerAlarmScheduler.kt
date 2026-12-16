@@ -22,7 +22,8 @@ object PrayerAlarmScheduler {
     fun scheduleDayPrayers(
         context: Context,
         times: DailyPrayerTimes,
-        prefs: AppPreferences
+        prefs: AppPreferences,
+        dayOffset: Int = 0
     ) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val now = LocalDateTime.now()
@@ -32,8 +33,8 @@ object PrayerAlarmScheduler {
             val setting = prefs.prayerNotifications[name] ?: return@forEachIndexed
             val targetDateTime = LocalDateTime.of(times.date, time)
 
-            val mainReqCode = 1000 + idx * 10
-            val preReqCode = 1001 + idx * 10
+            val mainReqCode = 1000 + (dayOffset * 100) + idx * 10
+            val preReqCode = 1001 + (dayOffset * 100) + idx * 10
 
             cancelAlarm(context, alarmManager, mainReqCode)
             cancelAlarm(context, alarmManager, preReqCode)
