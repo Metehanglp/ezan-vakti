@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ezan Vakti</string>
+    <string name="nav_home">Ana Sayfa</string>
+    <string name="nav_prayer">Namaz</string>
+    <string name="nav_quran">Kur\'an</string>
+    <string name="nav_qibla">Kıble</string>
+    <string name="nav_profile">Profil</string>
+    <string name="widget_small_name">Ezan Vakti (Küçük)</string>
+    <string name="widget_large_name">Ezan Vakti (Büyük)</string>
+    <string name="widget_next_prayer">Sonraki Vakit</string>
+</resources>
