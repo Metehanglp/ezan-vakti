@@ -227,7 +227,7 @@ class ApiService {
     }
 
     suspend fun fetchNearbyRestaurants(latitude: Double, longitude: Double, radiusMeters: Int = 3500): List<RestaurantPlace> {
-        val query = "[out:json][timeout:12];(node["amenity"="restaurant"]["diet:halal"](around:$radiusMeters,$latitude,$longitude);node["amenity"="restaurant"](around:$radiusMeters,$latitude,$longitude););out 25;"
+        val query = "[out:json][timeout:12];(node[\"amenity\"=\"restaurant\"][\"diet:halal\"](around:$radiusMeters,$latitude,$longitude);node[\"amenity\"=\"restaurant\"](around:$radiusMeters,$latitude,$longitude););out 25;"
         val encoded = URLEncoder.encode(query, "UTF-8")
         val url = "https://overpass-api.de/api/interpreter?data=$encoded"
         val body = getJson(url)
