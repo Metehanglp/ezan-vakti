@@ -129,10 +129,14 @@ private fun EzanVaktiMainShell(viewModel: MainViewModel, proVm: ProViewModel) {
                         NavigationBarItem(
                             selected = selected,
                             onClick = {
-                                navController.navigate(item.screen.route) {
-                                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
+                                if (item.screen.route == Screen.Home.route) {
+                                    navController.popBackStack(Screen.Home.route, inclusive = false)
+                                } else if (currentDestination?.route != item.screen.route) {
+                                    navController.navigate(item.screen.route) {
+                                        popUpTo(Screen.Home.route) { saveState = true }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
                                 }
                             },
                             icon = { Icon(item.icon, contentDescription = item.screen.title) },
