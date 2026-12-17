@@ -40,6 +40,17 @@ data class MosquePlace(
     val distanceMeters: Double
 )
 
+data class RestaurantPlace(
+    val name: String,
+    val address: String,
+    val phone: String,
+    val latitude: Double,
+    val longitude: Double,
+    val distanceMeters: Double,
+    val halalVerified: Boolean,
+    val halalLabel: String
+)
+
 data class QuranAyahRemote(
     val numberInSurah: Int,
     val globalNumber: Int,
@@ -213,6 +224,38 @@ class ApiService {
             mosques.add(MosquePlace(name, address, lat, lon, dist))
         }
         return mosques.sortedBy { it.distanceMeters }
+    }
+
+    suspend fun fetchNearbyRestaurants(latitude: Double, longitude: Double, radiusMeters: Int = 3500): List<RestaurantPlace> {
+        val query = "[out:json][timeout:12];(node["amenity"="restaurant"]["diet:halal"](around:$radiusMeters,$latitude,$longitude);node["amenity"="restaurant"](around:$radiusMeters,$latitude,$longitude););out 25;"
+        val encoded = URLEncoder.encode(query, "UTF-8")
+        val url = "https://overpass-api.de/api/interpreter?data=$encoded"
+        val body = getJson(url)
+        val root = JSONObject(body)
+        val elements = root.getJSONArray("elements")
+        val list = mutableListOf<RestaurantPlace>()
+
+        for (i in 0 until elements.length()) {
+            val el = elements.getJSONObject(i)
+            val tags = el.optJSONObject("tags") ?: continue
+            val name = tags.optString("name", "").ifBlank { continue }
+            val lat = el.optDouble("lat", Double.NaN)
+            val lon = el.optDouble("lon", Double.NaN)
+            if (lat.isNaN() || lon.isNaN()) continue
+            val street = tags.optString("addr:street", "")
+            val district = tags.optString("addr:suburb", tags.optString("addr:district", ""))
+            val address = listOf(street, district).filter { it.isNotBlank() }.joinToString(", ").ifBlank { "Adres belirtilmemiş" }
+            val phone = tags.optString("phone", tags.optString("contact:phone", ""))
+            val halalTag = tags.optString("diet:halal", "").lowercase()
+            val verified = halalTag == "yes" || halalTag == "only"
+            val label = when (halalTag) {
+                "only" -> "OSM Etiketi: Sadece Helal"
+                "yes" -> "OSM Etiketi: Helal Seçenek Mevcut"
+                else -> "Doğrulanmadı (İşletmeye Sorunuz)"
+            }
+            list.add(RestaurantPlace(name, address, phone, lat, lon, haversineMeters(latitude, longitude, lat, lon), verified, label))
+        }
+        return list.sortedWith(compareByDescending<RestaurantPlace> { it.halalVerified }.thenBy { it.distanceMeters })
     }
 
     private fun haversineMeters(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {

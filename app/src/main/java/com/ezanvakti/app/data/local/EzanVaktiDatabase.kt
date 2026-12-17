@@ -21,15 +21,28 @@ import kotlinx.coroutines.launch
         AmelRecordEntity::class,
         ReminderEntity::class,
         FavoriteDuaEntity::class,
-        FavoriteEsmaEntity::class
+        FavoriteEsmaEntity::class,
+        KazaDebtEntity::class,
+        KazaLogEntity::class,
+        MemorizationItemEntity::class,
+        FavoriteWordEntity::class,
+        AiChatMessageEntity::class,
+        QuizScoreEntity::class,
+        HistoryFavoriteEntity::class,
+        FamilyProfileEntity::class,
+        FamilyDailyLogEntity::class,
+        MukabeleCuzEntity::class,
+        SavedPlaceFavoriteEntity::class,
+        VoiceDuaLogEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class EzanVaktiDatabase : RoomDatabase() {
     abstract fun prayerTimesDao(): PrayerTimesDao
     abstract fun quranDao(): QuranDao
     abstract fun worshipDao(): WorshipDao
+    abstract fun proDao(): ProDao
 
     companion object {
         @Volatile
@@ -53,6 +66,12 @@ abstract class EzanVaktiDatabase : RoomDatabase() {
                                 )
                                 StaticIslamicData.defaultReminders.forEach {
                                     database.worshipDao().upsertReminder(it)
+                                }
+                                listOf("Sabah", "Öğle", "İkindi", "Akşam", "Yatsı").forEach { name ->
+                                    database.proDao().upsertKazaDebt(KazaDebtEntity(prayerName = name))
+                                }
+                                (1..30).forEach { cuz ->
+                                    database.proDao().upsertMukabeleCuz(MukabeleCuzEntity(cuzNumber = cuz))
                                 }
                             }
                         }

@@ -37,14 +37,27 @@ fun ProfileAndMoreScreen(
     data class MenuItem(val title: String, val subtitle: String, val icon: ImageVector, val route: String)
 
     val worshipTools = listOf(
+        MenuItem("Akıllı Dini Asistan", "Doğrulanmış kaynaklı İslami soru-cevap ve sesli yanıt", Icons.Rounded.SmartToy, Screen.AiAssistant.route),
+        MenuItem("Kaza Namazı Takipçisi", "5 vakit borç hesabı, hedef ve ilerleme", Icons.Rounded.HistoryToggleOff, Screen.KazaTracker.route),
+        MenuItem("Hafızlık ve Ezber Modu", "Ayet gizleme testi, tekrar ve ezber takibi", Icons.Rounded.Psychology, Screen.Memorization.route),
+        MenuItem("Kelime Kelime Kur'an Meali", "Kelime anlamları, okunuş ve kök bilgisi", Icons.Rounded.Translate, Screen.WordByWord.route),
+        MenuItem("Uyku Modu & Ses Zamanlayıcı", "Kademeli ses kısarak otomatik kapatma", Icons.Rounded.Bedtime, Screen.SleepMode.route),
+        MenuItem("Sesli Dua Tanıma", "Türkçe/Arapça konuşma tanıma ve dua arama", Icons.Rounded.Mic, Screen.VoiceDua.route),
         MenuItem("Zikirmatik", "Dijital tesbih ve zikir geçmişi", Icons.Rounded.TouchApp, Screen.Zikirmatik.route),
         MenuItem("Dualar ve Hadisler", "10 kategori dua ve sahih hadisler", Icons.Rounded.MenuBook, Screen.DuasHadiths.route),
         MenuItem("Esmâü'l Hüsnâ", "Allah'ın 99 güzel ismi", Icons.Rounded.AutoAwesome, Screen.Esma.route),
         MenuItem("Amel Defteri", "Namaz, Kur'an, oruç istatistikleri", Icons.Rounded.CheckCircle, Screen.AmelDefteri.route),
+        MenuItem("İstatistikler & CSV Dışa Aktar", "7 günlük grafikler ve rapor paylaşımı", Icons.Rounded.BarChart, Screen.StatisticsExport.route),
         MenuItem("Hatırlatıcılar", "Cuma, teheccüd, sahur ve özel uyarılar", Icons.Rounded.Alarm, Screen.Reminders.route)
     )
 
     val calendarAndLife = listOf(
+        MenuItem("Ramazan & Mukabele Merkezi", "30 cüz hatim takibi ve Kadir Gecesi sayacı", Icons.Rounded.NightsStay, Screen.RamadanCenter.route),
+        MenuItem("Kıble AR Kamera Modu", "Kamera ve sensör füzyonu ile canlı kıble yönü", Icons.Rounded.CameraAlt, Screen.QiblaAr.route),
+        MenuItem("İslami Bilgi Yarışması", "Kategorili, seviyeli ve süreli yarışma", Icons.Rounded.Quiz, Screen.Quiz.route),
+        MenuItem("İslam Tarihi & Peygamberler", "Kronolojik kütüphane ve kaynakça", Icons.Rounded.AccountBalance, Screen.IslamicHistory.route),
+        MenuItem("Aile İbadet Takvimi", "Yetişkin/çocuk profilleri ve haftalık takip", Icons.Rounded.FamilyRestroom, Screen.FamilyCalendar.route),
+        MenuItem("Cami ve Helal Restoranlar", "Doğrulanmış etiketli mekanlar ve yol tarifi", Icons.Rounded.Restaurant, Screen.HalalPlaces.route),
         MenuItem("Hicri Takvim & Ramazan", "İmsakiye, dini günler, tarih çevirici", Icons.Rounded.CalendarMonth, Screen.CalendarRamadan.route),
         MenuItem("Zekât Hesaplayıcı", "Altın, gümüş, nakit ve ticari mal", Icons.Rounded.Calculate, Screen.Zakat.route),
         MenuItem("Yakın Camiler", "Konuma göre camiler ve yol tarifi", Icons.Rounded.Mosque, Screen.NearbyMosques.route),

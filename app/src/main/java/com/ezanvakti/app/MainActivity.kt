@@ -34,6 +34,7 @@ import com.ezanvakti.app.ui.theme.EzanVaktiTheme
 import com.ezanvakti.app.ui.theme.NavyDark
 import com.ezanvakti.app.ui.theme.OrangePrimary
 import com.ezanvakti.app.ui.viewmodel.MainViewModel
+import com.ezanvakti.app.ui.viewmodel.ProViewModel
 import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
@@ -44,6 +45,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val vm: MainViewModel = viewModel()
+            val proVm: ProViewModel = viewModel()
             val prefs by vm.prefs.collectAsState()
             var showAnimatedSplash by remember { mutableStateOf(true) }
 
@@ -58,7 +60,7 @@ class MainActivity : ComponentActivity() {
                 fontScale = prefs.fontScale
             ) {
                 Box(modifier = Modifier.fillMaxSize()) {
-                    EzanVaktiMainShell(viewModel = vm)
+                    EzanVaktiMainShell(viewModel = vm, proVm = proVm)
 
                     AnimatedVisibility(
                         visible = showAnimatedSplash,
@@ -103,7 +105,7 @@ class MainActivity : ComponentActivity() {
 private data class BottomNavItem(val screen: Screen, val icon: ImageVector)
 
 @Composable
-private fun EzanVaktiMainShell(viewModel: MainViewModel) {
+private fun EzanVaktiMainShell(viewModel: MainViewModel, proVm: ProViewModel) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
@@ -200,6 +202,45 @@ private fun EzanVaktiMainShell(viewModel: MainViewModel) {
                     onOpenSurah = { viewModel.openSurah(it) },
                     onBack = { navController.popBackStack() }
                 )
+            }
+            composable(Screen.AiAssistant.route) {
+                AiAssistantScreen(proVm = proVm, onBack = { navController.popBackStack() })
+            }
+            composable(Screen.KazaTracker.route) {
+                KazaTrackerScreen(proVm = proVm, onBack = { navController.popBackStack() })
+            }
+            composable(Screen.Memorization.route) {
+                MemorizationScreen(mainVm = viewModel, proVm = proVm, onBack = { navController.popBackStack() })
+            }
+            composable(Screen.WordByWord.route) {
+                WordByWordQuranScreen(proVm = proVm, onBack = { navController.popBackStack() })
+            }
+            composable(Screen.SleepMode.route) {
+                SleepModeScreen(proVm = proVm, onBack = { navController.popBackStack() })
+            }
+            composable(Screen.Quiz.route) {
+                QuizScreen(proVm = proVm, onBack = { navController.popBackStack() })
+            }
+            composable(Screen.IslamicHistory.route) {
+                IslamicHistoryScreen(proVm = proVm, onBack = { navController.popBackStack() })
+            }
+            composable(Screen.QiblaAr.route) {
+                QiblaArScreen(mainVm = viewModel, onBack = { navController.popBackStack() })
+            }
+            composable(Screen.FamilyCalendar.route) {
+                FamilyCalendarScreen(proVm = proVm, onBack = { navController.popBackStack() })
+            }
+            composable(Screen.RamadanCenter.route) {
+                RamadanCenterScreen(mainVm = viewModel, proVm = proVm, onBack = { navController.popBackStack() })
+            }
+            composable(Screen.HalalPlaces.route) {
+                HalalPlacesScreen(mainVm = viewModel, proVm = proVm, onBack = { navController.popBackStack() })
+            }
+            composable(Screen.VoiceDua.route) {
+                VoiceDuaScreen(proVm = proVm, onBack = { navController.popBackStack() })
+            }
+            composable(Screen.StatisticsExport.route) {
+                StatisticsExportScreen(mainVm = viewModel, proVm = proVm, onBack = { navController.popBackStack() })
             }
         }
     }
