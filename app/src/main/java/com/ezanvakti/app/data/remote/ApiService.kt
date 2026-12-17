@@ -238,7 +238,7 @@ class ApiService {
         for (i in 0 until elements.length()) {
             val el = elements.getJSONObject(i)
             val tags = el.optJSONObject("tags") ?: continue
-            val name = tags.optString("name", "").ifBlank { continue }
+            val name = tags.optString("name", ""); if (name.isBlank()) continue
             val lat = el.optDouble("lat", Double.NaN)
             val lon = el.optDouble("lon", Double.NaN)
             if (lat.isNaN() || lon.isNaN()) continue
